@@ -1,3 +1,5 @@
+<img src=".github/cover.png" alt="cover" width="100%" />
+
 # 🚀 AI Toolkit Pro — Next-Gen AI Creator & Automation Suite
 
 [![Live Production](https://img.shields.io/badge/Live-Production-00E5FF?style=for-the-badge&logo=vercel&logoColor=white)](https://ai-toolkit-pro-eta.vercel.app/)
