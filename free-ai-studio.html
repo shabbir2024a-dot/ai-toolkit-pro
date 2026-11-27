@@ -947,36 +947,6 @@
           console.warn("Direct serverless call failed, falling back to Inception Labs API gateway", e);
         }
 
-        // 2. Direct client fallback with Inception Labs API key
-        if (!enhancedResult) {
-          const directRes = await fetch('https://api.inceptionlabs.ai/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              'Authorization': 'Bearer sk_db07465bac7bf323d147b157f2572a18771318016466778be066ee5dd9898a1a',
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              model: 'mercury-3',
-              messages: [
-                {
-                  role: 'system',
-                  content: 'You are an elite cinematic visual director. Expand the user prompt into one vivid, hyper-detailed, photorealistic sentence specifying cinematic lighting, 8k textures, depth of field, and atmosphere. Return ONLY the expanded prompt without introductory text, commentary, or quotes.'
-                },
-                {
-                  role: 'user',
-                  content: promptText
-                }
-              ],
-              max_tokens: 512,
-              temperature: 0.7
-            })
-          });
-
-          if (directRes.ok) {
-            const directData = await directRes.json();
-            enhancedResult = directData.choices?.[0]?.message?.content?.trim();
-          }
-        }
 
         if (enhancedResult) {
           input.value = enhancedResult;

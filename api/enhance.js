@@ -21,7 +21,10 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Missing or empty prompt parameter' });
   }
 
-  const apiKey = process.env.INCEPTION_API_KEY || 'sk_db07465bac7bf323d147b157f2572a18771318016466778be066ee5dd9898a1a';
+  const apiKey = process.env.INCEPTION_API_KEY;
+  if (!apiKey) {
+    return res.status(503).json({ error: 'Prompt enhancer is not configured', fallback: prompt });
+  }
 
   try {
     const response = await fetch('https://api.inceptionlabs.ai/v1/chat/completions', {

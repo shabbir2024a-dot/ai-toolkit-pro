@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initClaudeStudio() {
-  const DEFAULT_KEY = "cc_iFhJYhJpjWQGuWfk2J0hSZSVhHvnsnsbyNheqphWJHzu6dS7";
+  const DEFAULT_KEY = "cc_YOUR_KEY";
   const promptInput = document.getElementById('claude-prompt-input');
   const modelSelect = document.getElementById('claude-model-select');
   const btnGenerate = document.getElementById('btn-generate-claude');
@@ -468,7 +468,7 @@ from pathlib import Path
 from typing import List, Dict
 
 CODECRAFT_API_URL = "https://codecraftapi.com/v1/chat/completions"
-API_KEY = os.getenv("CODECRAFT_API_KEY", "cc_iFhJYhJpjWQGuWfk2J0hSZSVhHvnsnsbyNheqphWJHzu6dS7")
+API_KEY = os.getenv("CODECRAFT_API_KEY", "cc_YOUR_KEY")
 
 class ClaudeSynthesisAgent:
     def __init__(self, model: str = "${model}"):
